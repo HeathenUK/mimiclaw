@@ -107,8 +107,12 @@ void app_main(void)
     /* Print memory info */
     ESP_LOGI(TAG, "Internal free: %d bytes",
              (int)heap_caps_get_free_size(MALLOC_CAP_INTERNAL));
+#ifdef CONFIG_SPIRAM
     ESP_LOGI(TAG, "PSRAM free:    %d bytes",
              (int)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
+#else
+    ESP_LOGI(TAG, "PSRAM:         not available (no-PSRAM build)");
+#endif
 
     /* Input */
     button_Init();

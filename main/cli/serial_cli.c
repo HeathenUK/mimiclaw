@@ -195,8 +195,12 @@ static int cmd_heap_info(int argc, char **argv)
 {
     printf("Internal free: %d bytes\n",
            (int)heap_caps_get_free_size(MALLOC_CAP_INTERNAL));
+#ifdef CONFIG_SPIRAM
     printf("PSRAM free:    %d bytes\n",
            (int)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
+#else
+    printf("PSRAM:         not available\n");
+#endif
     printf("Total free:    %d bytes\n",
            (int)esp_get_free_heap_size());
     return 0;

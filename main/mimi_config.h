@@ -46,17 +46,26 @@
 /* Telegram Bot */
 #define MIMI_TG_POLL_TIMEOUT_S       30
 #define MIMI_TG_MAX_MSG_LEN          4096
+#ifdef CONFIG_SPIRAM
 #define MIMI_TG_POLL_STACK           (12 * 1024)
+#else
+#define MIMI_TG_POLL_STACK           (8 * 1024)
+#endif
 #define MIMI_TG_POLL_PRIO            5
 #define MIMI_TG_POLL_CORE            0
 #define MIMI_TG_CARD_SHOW_MS         3000
 #define MIMI_TG_CARD_BODY_SCALE      3
 
 /* Agent Loop */
+#ifdef CONFIG_SPIRAM
 #define MIMI_AGENT_STACK             (24 * 1024)
+#define MIMI_AGENT_MAX_HISTORY       20
+#else
+#define MIMI_AGENT_STACK             (12 * 1024)
+#define MIMI_AGENT_MAX_HISTORY       10
+#endif
 #define MIMI_AGENT_PRIO              6
 #define MIMI_AGENT_CORE              1
-#define MIMI_AGENT_MAX_HISTORY       20
 #define MIMI_AGENT_MAX_TOOL_ITER     10
 #define MIMI_MAX_TOOL_CALLS          4
 #define MIMI_AGENT_SEND_WORKING_STATUS 1
@@ -71,13 +80,21 @@
 #define MIMI_LLM_API_URL             "https://api.anthropic.com/v1/messages"
 #define MIMI_OPENAI_API_URL          "https://api.openai.com/v1/chat/completions"
 #define MIMI_LLM_API_VERSION         "2023-06-01"
+#ifdef CONFIG_SPIRAM
 #define MIMI_LLM_STREAM_BUF_SIZE     (32 * 1024)
+#else
+#define MIMI_LLM_STREAM_BUF_SIZE     (16 * 1024)
+#endif
 #define MIMI_LLM_LOG_VERBOSE_PAYLOAD 0
 #define MIMI_LLM_LOG_PREVIEW_BYTES   160
 
 /* Message Bus */
 #define MIMI_BUS_QUEUE_LEN           16
+#ifdef CONFIG_SPIRAM
 #define MIMI_OUTBOUND_STACK          (12 * 1024)
+#else
+#define MIMI_OUTBOUND_STACK          (8 * 1024)
+#endif
 #define MIMI_OUTBOUND_PRIO           5
 #define MIMI_OUTBOUND_CORE           0
 
@@ -89,7 +106,11 @@
 #define MIMI_MEMORY_FILE             MIMI_SPIFFS_MEMORY_DIR "/MEMORY.md"
 #define MIMI_SOUL_FILE               MIMI_SPIFFS_CONFIG_DIR "/SOUL.md"
 #define MIMI_USER_FILE               MIMI_SPIFFS_CONFIG_DIR "/USER.md"
+#ifdef CONFIG_SPIRAM
 #define MIMI_CONTEXT_BUF_SIZE        (16 * 1024)
+#else
+#define MIMI_CONTEXT_BUF_SIZE        (8 * 1024)
+#endif
 #define MIMI_SESSION_MAX_MSGS        20
 
 /* Cron / Heartbeat */

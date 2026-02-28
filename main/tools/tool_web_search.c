@@ -8,6 +8,7 @@
 #include "esp_http_client.h"
 #include "esp_crt_bundle.h"
 #include "esp_heap_caps.h"
+#include "mimi_mem.h"
 #include "nvs.h"
 #include "cJSON.h"
 
@@ -15,7 +16,11 @@ static const char *TAG = "web_search";
 
 static char s_search_key[128] = {0};
 
+#ifdef CONFIG_SPIRAM
 #define SEARCH_BUF_SIZE     (16 * 1024)
+#else
+#define SEARCH_BUF_SIZE     (8 * 1024)
+#endif
 #define SEARCH_RESULT_COUNT 5
 
 /* ── Response accumulator ─────────────────────────────────────── */
@@ -256,9 +261,9 @@ esp_err_t tool_web_search_execute(const char *input_json, char *output, size_t o
     snprintf(path, sizeof(path),
              "/res/v1/web/search?q=%s&count=%d", encoded_query, SEARCH_RESULT_COUNT);
 
-    /* Allocate response buffer from PSRAM */
+    /* Allocate response buffer (PSRAM when available, internal otherwise) */
     search_buf_t sb = {0};
-    sb.data = heap_caps_calloc(1, SEARCH_BUF_SIZE, MALLOC_CAP_SPIRAM);
+    sb.data = mimi_alloc(SEARCH_BUF_SIZE);
     if (!sb.data) {
         snprintf(output, output_size, "Error: Out of memory");
         return ESP_ERR_NO_MEM;
